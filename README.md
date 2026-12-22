@@ -1,5 +1,9 @@
 # Twiggy Genie
 
+**Live link:** https://twiggy-genie-erxh.onrender.com
+
+**Test login:** judge@example.com / test1234
+
 Order food from any MCP-capable assistant (Claude, Cursor, MCP Inspector…) or from Genie, Twiggy's own chat, over the **same 8 MCP tools**.
 
 Three pieces in one Node service:
