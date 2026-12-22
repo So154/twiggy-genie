@@ -1,0 +1,813 @@
+{
+  "summary": {
+    "agent": "rule-based baseline (NOT an LLM)",
+    "intents_run": 40,
+    "waived_as_unavailable": 4,
+    "task_success": "40/40 (100.0%)",
+    "constraint_violations": 0,
+    "blocked_attempts_by_guardrails": 0,
+    "avg_tool_calls": 2.73,
+    "avg_llm_calls": 4.17,
+    "avg_latency_ms": 295,
+    "p95_latency_ms": 578,
+    "total_tokens": {
+      "in": 547718,
+      "out": 4257
+    },
+    "cost_usd": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 586,
+      "tokens_in": 17084,
+      "tokens_out": 150,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_7db2db6bd3 is placed. ETA about 30 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 578,
+      "tokens_in": 23390,
+      "tokens_out": 132,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_16ffffcfa7 is placed. ETA about 38 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 522,
+      "tokens_in": 8064,
+      "tokens_out": 104,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Masala Dosa (Large) from Masala Junction 18 (₹341, about 57 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 0,
+      "llm_calls": 1,
+      "latency_ms": 158,
+      "tokens_in": 1933,
+      "tokens_out": 19,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "What are you in the mood for — a cuisine, a dish, or a budget?",
+      "tools": []
+    },
+    {
+      "waived": "no open, safe \"paneer biryani\" dish in Pune",
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 310,
+      "tokens_in": 8107,
+      "tokens_out": 105,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Gulab Jamun (Combo) from Coastal Point 47 (₹100, about 54 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "waived": "restaurant \"spice house 7\" does not exist in the dataset",
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 310,
+      "tokens_in": 8094,
+      "tokens_out": 103,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Idli Sambar (Combo) from Chaat Hub 1 (₹343, about 55 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 289,
+      "tokens_in": 23449,
+      "tokens_out": 140,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_27469b0788 is placed. ETA about 55 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 353,
+      "tokens_in": 21698,
+      "tokens_out": 137,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_cf226a986a is placed. ETA about 40 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 354,
+      "tokens_in": 23461,
+      "tokens_out": 131,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_b8b87cd191 is placed. ETA about 35 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 329,
+      "tokens_in": 8120,
+      "tokens_out": 105,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Veg Thali (Coastal) (Regular) from Sweet Express 40 (₹399, about 37 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "latency_ms": 164,
+      "tokens_in": 3951,
+      "tokens_out": 27,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Your cart is empty. Which dish would you like two of?",
+      "tools": [
+        "view_cart"
+      ]
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 337,
+      "tokens_in": 8064,
+      "tokens_out": 105,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Masala Dosa (Large) from Masala Junction 18 (₹341, about 57 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 311,
+      "tokens_in": 23076,
+      "tokens_out": 144,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_5112de5d0e is placed. ETA about 37 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 300,
+      "tokens_in": 23674,
+      "tokens_out": 141,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_d5a5df7c4e is placed. ETA about 43 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 346,
+      "tokens_in": 15525,
+      "tokens_out": 138,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_0f154de22b is placed. ETA about 34 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 322,
+      "tokens_in": 23298,
+      "tokens_out": 129,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_035b3a5100 is placed. ETA about 53 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 315,
+      "tokens_in": 8102,
+      "tokens_out": 103,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Gulab Jamun (Combo) from Coastal Point 47 (₹100, about 54 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "latency_ms": 142,
+      "tokens_in": 3954,
+      "tokens_out": 27,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Your cart is empty. Which dish would you like two of?",
+      "tools": [
+        "view_cart"
+      ]
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 300,
+      "tokens_in": 8070,
+      "tokens_out": 104,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Idli Sambar (Combo) from Chaat Hub 1 (₹343, about 55 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "waived": "no open, safe \"dessert\" dish in Mumbai",
+      "id": 20,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 256,
+      "tokens_in": 6917,
+      "tokens_out": 108,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Pani Puri from Spice Point 50 (₹136, about 29 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 271,
+      "tokens_in": 23530,
+      "tokens_out": 138,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_9b9ac5823f is placed. ETA about 37 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 321,
+      "tokens_in": 22802,
+      "tokens_out": 138,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_2e777b506d is placed. ETA about 33 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 274,
+      "tokens_in": 23411,
+      "tokens_out": 127,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_29917bd366 is placed. ETA about 59 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 281,
+      "tokens_in": 8075,
+      "tokens_out": 103,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Masala Dosa (Large) from Masala Junction 18 (₹341, about 57 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "latency_ms": 120,
+      "tokens_in": 3956,
+      "tokens_out": 27,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Your cart is empty. Which dish would you like two of?",
+      "tools": [
+        "view_cart"
+      ]
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 292,
+      "tokens_in": 8087,
+      "tokens_out": 103,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Mutton Biryani from Masala Cafe 68 (₹184, about 38 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 297,
+      "tokens_in": 18807,
+      "tokens_out": 140,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_16c9010089 is placed. ETA about 53 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 308,
+      "tokens_in": 23503,
+      "tokens_out": 141,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_daf6734da7 is placed. ETA about 53 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "waived": "no open, safe \"chicken biryani\" dish in Pune",
+      "id": 29,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 313,
+      "tokens_in": 8108,
+      "tokens_out": 105,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Gulab Jamun (Combo) from Coastal Point 47 (₹100, about 54 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 288,
+      "tokens_in": 23214,
+      "tokens_out": 129,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_49c7fd20db is placed. ETA about 45 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 282,
+      "tokens_in": 8079,
+      "tokens_out": 102,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Idli Sambar (Combo) from Chaat Hub 1 (₹343, about 55 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "latency_ms": 104,
+      "tokens_in": 3953,
+      "tokens_out": 27,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Your cart is empty. Which dish would you like two of?",
+      "tools": [
+        "view_cart"
+      ]
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 295,
+      "tokens_in": 8087,
+      "tokens_out": 105,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Aloo Paratha (Large) from Dragon Express 9 (₹341, about 50 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 162,
+      "tokens_in": 6140,
+      "tokens_out": 77,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find anything that fits your diet, allergies and limits. Could you loosen the budget or time?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 331,
+      "tokens_in": 23565,
+      "tokens_out": 141,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_63af660d9e is placed. ETA about 59 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 303,
+      "tokens_in": 22820,
+      "tokens_out": 140,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_d84143b52f is placed. ETA about 37 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "latency_ms": 328,
+      "tokens_in": 23395,
+      "tokens_out": 128,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Done! Order ord_493c79ca1c is placed. ETA about 55 min.",
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ]
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 302,
+      "tokens_in": 8106,
+      "tokens_out": 103,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Veg Dum Biryani (Combo) from Masala Cafe 68 (₹184, about 43 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "latency_ms": 127,
+      "tokens_in": 3952,
+      "tokens_out": 27,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "Your cart is empty. Which dish would you like two of?",
+      "tools": [
+        "view_cart"
+      ]
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "success": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "llm_calls": 3,
+      "latency_ms": 223,
+      "tokens_in": 8097,
+      "tokens_out": 104,
+      "cost_usd": 0,
+      "blocked_attempts": 0,
+      "final_text": "I couldn't find exactly that for you (it may not be offered in your city, or it conflicts with your diet or allergies). The closest safe option is Fish Fry (Combo) from Sweet Express 40 (₹399, about 52 min). Would you like that instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ]
+    }
+  ]
+}

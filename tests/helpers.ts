@@ -23,6 +23,7 @@ export async function startHarness(): Promise<Harness> {
   const mcp = async (tok: string): Promise<McpTool> => {
     const client = new Client({ name: "test", version: "0" });
     await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { Authorization: `Bearer ${tok}` } } }));
+    await client.listTools(); // like every real client: caches outputSchemas, so structuredContent is validated client-side
     return {
       async call(name, args = {}) {
         const r: any = await client.callTool({ name, arguments: args });

@@ -32,7 +32,6 @@ const PreviewOut = z.object({
   reasons: z.array(z.string()), restaurant: z.object({ id: z.string(), name: z.string(), is_open: z.boolean() }).nullable(), items: z.array(CartItem),
   total: z.number(), delivery_fee: z.number(), eta_minutes: z.number().nullable(), delivery_address: z.string(), budget: z.number(), message: z.string(),
 });
-const ErrorOut = z.object({ error: z.object({ code: z.string(), message: z.string(), details: z.record(z.string(), z.unknown()).optional() }) });
 
 /** Every tool returns structured content; domain errors become typed, model-readable tool errors (isError). */
 function wrap<A>(fn: (a: A) => unknown) {
@@ -42,12 +41,14 @@ function wrap<A>(fn: (a: A) => unknown) {
       return { content: [{ type: "text" as const, text: JSON.stringify(out) }], structuredContent: out as Record<string, unknown> };
     } catch (e) {
       if (e instanceof ToolError) {
+        // NOTE: no structuredContent on errors. Clients that have listed tools validate structuredContent
+        // against the success outputSchema even when isError is set, which would turn this into a protocol error.
         const err = { error: { code: e.code, message: e.message, details: e.details } };
-        return { isError: true, content: [{ type: "text" as const, text: JSON.stringify(err) }], structuredContent: err };
+        return { isError: true, content: [{ type: "text" as const, text: JSON.stringify(err) }] };
       }
       console.error("[mcp] unexpected error", e);
       const err = { error: { code: "INTERNAL", message: "unexpected server error" } };
-      return { isError: true, content: [{ type: "text" as const, text: JSON.stringify(err) }], structuredContent: err };
+      return { isError: true, content: [{ type: "text" as const, text: JSON.stringify(err) }] };
     }
   };
 }
@@ -181,4 +182,3 @@ export function mcpHandler(svc: Twiggy) {
 }
 export const mcpMethodNotAllowed = (_: Request, res: Response) =>
   res.status(405).set("Allow", "POST").json({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed: this server is stateless, use POST" }, id: null });
-void ErrorOut;

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">T</span><b>Twiggy</b> <i>Genie</i></div>
+  <div id="who" class="who" hidden><span id="whoText"></span> <button id="logout" class="link">Log out</button></div>
+</header>
+
+<main id="auth" class="auth">
+  <section class="card">
+    <h1>Order food by just asking.</h1>
+    <p class="muted">Genie searches, builds your cart and orders for you. It never orders without your yes, and it never touches an allergen or breaks your diet.</p>
+    <div class="tabs"><button data-tab="login" class="on">Log in</button><button data-tab="signup">Sign up</button></div>
+    <form id="authForm" autocomplete="on">
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+      <div id="signupFields" hidden>
+        <div class="row">
+          <label>Diet
+            <select name="diet"><option value="veg">Vegetarian</option><option value="nonveg">Non-veg</option><option value="eggetarian">Eggetarian</option><option value="jain">Jain</option></select>
+          </label>
+          <label>City <select name="city" id="citySel"></select></label>
+        </div>
+        <fieldset><legend>Allergens</legend><div id="allergens" class="chips"></div></fieldset>
+        <div class="row">
+          <label>Default budget (₹) <input name="budget" type="number" min="50" value="500"></label>
+          <label>Address <input name="address" placeholder="Your delivery address"></label>
+        </div>
+      </div>
+      <p id="authErr" class="err" role="alert"></p>
+      <button class="primary" type="submit" id="authBtn">Log in</button>
+    </form>
+  </section>
+</main>
+
+<main id="app" class="app" hidden>
+  <section class="chat">
+    <div id="banner" class="banner" hidden></div>
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="chips" class="suggest"></div>
+    <form id="composer" class="composer">
+      <input id="msg" placeholder="e.g. order something spicy under ₹300 that arrives in 30 minutes, no peanuts" autocomplete="off" maxlength="2000">
+      <button class="primary" id="send">Send</button>
+    </form>
+  </section>
+  <aside class="side">
+    <section class="panel"><h2>Your cart <span id="cartCount" class="pill">0</span></h2><div id="cart" class="cart"></div></section>
+    <section class="panel"><h2>Orders</h2><div id="orders" class="orders"><p class="muted">No orders yet.</p></div></section>
+    <section class="panel"><h2>Profile</h2><div id="profile" class="muted"></div>
+      <details><summary>Edit</summary>
+        <form id="profileForm" class="stack">
+          <label>Diet <select name="diet"><option value="veg">Vegetarian</option><option value="nonveg">Non-veg</option><option value="eggetarian">Eggetarian</option><option value="jain">Jain</option></select></label>
+          <label>City <select name="city" id="citySel2"></select></label>
+          <label>Allergens (comma separated) <input name="allergens" placeholder="peanut, dairy"></label>
+          <label>Budget (₹) <input name="budget" type="number" min="50"></label>
+          <label>Address <input name="address"></label>
+          <button class="primary">Save</button>
+        </form>
+      </details>
+      <button id="reset" class="link">Start a new conversation</button>
+    </section>
+  </aside>
+</main>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

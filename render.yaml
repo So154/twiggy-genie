@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan; on free, data resets on redeploy (see README)
+    healthCheckPath: /healthz
+    disk: { name: twiggy-data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: LLM_BASE_URL, value: https://api.groq.com/openai/v1 }
+      - { key: LLM_MODEL, value: llama-3.3-70b-versatile }
+      - { key: LLM_API_KEY, sync: false }
+      - { key: SIM_SPEED, value: "20" }
