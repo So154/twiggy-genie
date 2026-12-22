@@ -8,7 +8,7 @@ export const config = {
   llm: {
     baseUrl: process.env.LLM_BASE_URL ?? "https://api.groq.com/openai/v1",
     apiKey: process.env.LLM_API_KEY ?? "",
-    model: process.env.LLM_MODEL ?? "llama-3.3-70b-versatile",
+    model: process.env.LLM_MODEL ?? "openai/gpt-oss-120b",
     priceInPerM: Number(process.env.LLM_PRICE_IN_PER_M ?? 0),
     priceOutPerM: Number(process.env.LLM_PRICE_OUT_PER_M ?? 0),
   },
