@@ -21,7 +21,13 @@ export async function chatStream(messages: ChatMessage[], tools: ToolDef[], onTe
     });
     if (!res.ok) {
       const txt = await res.text().catch(() => "");
-      if ((res.status === 429 || res.status >= 500) && attempt < 3) { await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt++)); continue; }
+      if ((res.status === 429 || res.status >= 500) && attempt < 8) {
+        // Wait as long as the provider asks; otherwise back off 1s, 2s, 4s...
+        const seconds = Number(res.headers.get("retry-after")) || Number(txt.match(/try again in ([\d.]+)s/)?.[1]) || 2 ** attempt;
+        attempt++;
+        await new Promise((r) => setTimeout(r, Math.min(seconds + 1, 60) * 1000));
+        continue;
+      }
       throw new Error(`LLM ${res.status}: ${txt.slice(0, 300)}`);
     }
     return await readStream(res, onText);
