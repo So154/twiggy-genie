@@ -86,7 +86,11 @@ The database is seeded from `data/*.json` on first start (120 restaurants, 3,000
 **Rule-based baseline (not an LLM; proves the harness, not the agent)** – `eval/results.mock.json`:
 task success 40/40 (4 waived), constraint violations 0, avg tool calls 2.73, avg latency ≈ 0.3 s, cost $0.
 
-**LLM run – TODO before submitting:** run `npm run eval -- --agent llm --n 40` with your key and paste the summary here. Report failures honestly; the walkthrough asks for one eval failure and what you changed.
+**LLM eval (openai/gpt-oss-120b on Groq free tier), requests 1–15:**
+- First run: 14/15 passed, 0 constraint violations. 3 of the passes were requests the data could not fulfil as asked.
+- Failure: #9 "jain food, gluten free". The agent asked a question instead of adding a dish.
+- Fix: one rule added to the system prompt. #9 passed on retest (the other 14 were not rerun).
+- First run averages: about 2.9 tool calls and 83 s per request, mostly likely due to rate-limit waits.
 
 ## Deploy
 
