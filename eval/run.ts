@@ -23,7 +23,7 @@ interface Row { waived?: string; id: number; text: string; success: boolean; vio
   tokens_in: number; tokens_out: number; cost_usd: number; blocked_attempts: number; final_text: string; tools: string[] }
 
 async function main() {
-  const intents: Intent[] = JSON.parse(readFileSync(new URL("../data/intents.json", import.meta.url), "utf8")).slice(0, N);
+  const intents: Intent[] = JSON.parse(readFileSync(new URL("../data/intents.json", import.meta.url), "utf8")).slice(Number(arg("from", "1")) - 1, Number(arg("from", "1")) - 1 + N);
   let mock: Awaited<ReturnType<typeof startMockLlm>> | null = null;
   if (agentKind === "mock") { mock = await startMockLlm(0); config.llm.baseUrl = mock.url; config.llm.apiKey = "mock"; config.llm.model = "rule-based-baseline"; }
   else if (!config.llm.apiKey) throw new Error("--agent llm needs LLM_API_KEY");
