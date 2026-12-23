@@ -99,3 +99,7 @@ task success 40/40 (4 waived), constraint violations 0, avg tool calls 2.73, avg
 ## AI usage log
 
 _Edit this to be accurate for you._ This project was scaffolded with Claude (Claude Code) from the problem statement: it wrote the first version of the service, MCP server, Genie agent, UI, tests and docs. What a human must do before submitting: read all of it, run the tests/eval, deploy, put the live URL and real LLM eval numbers above, and be ready to explain every part.
+
+**Requests 16–25:** 9/10 passed, 0 constraint violations. 1 of the passes was a request the data could not fulfil.
+**Total for 1–25:** 23/25 on the first run of each request.
+- #22 "chicken biryani for two": the agent asked to confirm without calling preview_order. No order was placed. Added a prompt rule; retest pending.
