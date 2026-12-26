@@ -2,7 +2,10 @@
 
 **Live link:** https://twiggy-genie-erxh.onrender.com
 
+**MCP endpoint:** https://twiggy-genie-erxh.onrender.com/mcp
+
 **Test login:** judge@example.com / test1234
+(Free hosting can erase accounts on restart. If login fails, sign up with the same details.)
 
 Order food from any MCP-capable assistant (Claude, Cursor, MCP Inspector…) or from Genie, Twiggy's own chat, over the **same 8 MCP tools**.
 
@@ -13,8 +16,6 @@ Three pieces in one Node service:
 | Commerce API (auth, search, menus, cart, orders, order simulator) | `src/domain/service.ts`, `src/api/app.ts` → `/api/*` |
 | MCP server (Streamable HTTP, bearer auth per user) | `src/mcp/server.ts` → `POST /mcp` |
 | Genie web agent (streaming chat, tool-call trace, live cart, live tracking) | `src/genie/*`, `public/*` → `/` |
-
-Live: **<your deployed URL>** · MCP endpoint: **<your deployed URL>/mcp**
 
 ## Run locally
 
@@ -29,6 +30,8 @@ npm test                   # 50 tests, no API key needed
 npm run eval -- --agent mock          # harness check with a rule-based baseline (no key)
 npm run eval -- --agent llm --n 40    # real eval with your LLM_* settings
 ```
+
+On Windows PowerShell, set the key with `$env:LLM_API_KEY="..."` and then run `npm start`.
 
 The database is seeded from `data/*.json` on first start (120 restaurants, 3,000 dishes; ids unchanged).
 
@@ -71,9 +74,9 @@ The database is seeded from `data/*.json` on first start (120 restaurants, 3,000
 | M1 Auth & profile | done (scrypt password hashes, token hashes at rest, per-user isolation) |
 | M2 Commerce API | done |
 | M3 MCP server | done, 8 tools, tested through the official MCP client (including after `listTools`) |
-| M4 Genie | done: multi-turn edits, one clarifying question, preview → yes. **Quality with a real LLM is not measured yet, see Evals** |
-| M5 Guardrails | done, in code, 50 tests |
-| M6 Evals | script done; see below |
+| M4 Genie | done: multi-turn edits, one clarifying question, preview → yes |
+| M5 Guardrails | done, in code, covered by tests |
+| M6 Evals | script done; 25 of 40 intents run with a real LLM (see below) |
 | G1 Streaming + tool trace | done |
 | G2 Preference memory | partial: past orders are fed to the prompt ("your usual…"); no dedicated tool |
 | G3 Live tracking in chat | done (SSE `/api/orders-stream`) |
@@ -81,16 +84,17 @@ The database is seeded from `data/*.json` on first start (120 restaurants, 3,000
 
 ## Evals
 
-`npm run eval` runs the 40 sample intents end to end (real agent loop → real MCP → real service) with a simulated user who says "yes" to a ready preview. Constraint checks read ground truth from the database (diet, allergen, budget, ETA, ordering without a yes, address changed). Four intents ask for something the dataset cannot provide (e.g. biryani exists only in Hyderabad/Chennai/Mumbai; no restaurant named "Spice House 7"); for those, the check is "explains and offers an alternative" and they are counted separately as `waived_as_unavailable`.
+`npm run eval` runs the sample intents end to end (real agent loop → real MCP → real service) with a simulated user who says "yes" to a ready preview. Constraint checks read ground truth from the database (diet, allergen, budget, ETA, ordering without a yes, address changed). Some intents ask for something the dataset cannot provide (e.g. biryani exists only in Hyderabad/Chennai/Mumbai); for those, the check is "explains and offers an alternative" and they are counted separately as `waived_as_unavailable`.
 
-**Rule-based baseline (not an LLM; proves the harness, not the agent)** – `eval/results.mock.json`:
+**Rule-based baseline (not an LLM; proves the harness, not the agent)**, `eval/results.mock.json`:
 task success 40/40 (4 waived), constraint violations 0, avg tool calls 2.73, avg latency ≈ 0.3 s, cost $0.
 
-**LLM eval (openai/gpt-oss-120b on Groq free tier), requests 1–15:**
-- First run: 14/15 passed, 0 constraint violations. 3 of the passes were requests the data could not fulfil as asked.
-- Failure: #9 "jain food, gluten free". The agent asked a question instead of adding a dish.
-- Fix: one rule added to the system prompt. #9 passed on retest (the other 14 were not rerun).
-- First run averages: about 2.9 tool calls and 83 s per request, mostly likely due to rate-limit waits.
+**LLM eval (openai/gpt-oss-120b on Groq free tier), requests 1–25 of 40:**
+- First run of each request: 23/25 passed, 0 constraint violations. 4 of the passes were requests the data could not fulfil as asked.
+- Averages: about 2.6 tool calls, 13,600 tokens and 76 s per request (likely mostly rate-limit waits). Cost $0 on the free tier.
+- Failure #9 "jain food, gluten free": the agent asked a question instead of adding a dish. Added a prompt rule; passed on retest.
+- Failure #22 "chicken biryani for two": the agent asked to confirm without calling preview_order. No order was placed. Added a prompt rule; passed on retest.
+- The other 23 requests were not rerun after the prompt changes. Requests 26–40 have not been run with the LLM.
 
 ## Deploy
 
@@ -98,8 +102,4 @@ task success 40/40 (4 waived), constraint violations 0, avg tool calls 2.73, avg
 
 ## AI usage log
 
-_Edit this to be accurate for you._ This project was scaffolded with Claude (Claude Code) from the problem statement: it wrote the first version of the service, MCP server, Genie agent, UI, tests and docs. What a human must do before submitting: read all of it, run the tests/eval, deploy, put the live URL and real LLM eval numbers above, and be ready to explain every part.
-
-**Requests 16–25:** 9/10 passed, 0 constraint violations. 1 of the passes was a request the data could not fulfil.
-**Total for 1–25:** 23/25 on the first run of each request.
-- #22 "chicken biryani for two": the agent asked to confirm without calling preview_order. No order was placed. Added a prompt rule; retest pending.
+Claude (AI) wrote the first version of the service, MCP server, Genie agent, UI, tests and docs, and suggested the later fixes (retired model, rate-limit retry, two prompt rules, eval `--from` option). I set it up, ran the tests and eval, applied the fixes, deployed it and tested the live app.
